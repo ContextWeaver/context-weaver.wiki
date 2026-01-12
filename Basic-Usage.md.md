@@ -1,459 +1,383 @@
-# Basic Usage Guide
+# Basic Usage Examples
 
-This guide covers the fundamental concepts and usage patterns for Context Weaver.
+This guide covers common usage patterns and practical examples for RPG Event Generator.
 
-## 🎯 Core Concepts
+## 🎮 Game Integration Examples
 
-### What is Context Weaver?
-
-Context Weaver is a **procedural content generation engine** that creates dynamic, context-aware narratives and interactive experiences. Unlike traditional random content generators, Context Weaver adapts its output based on user state, preferences, and environmental factors.
-
-### Key Features
-
-- **🎲 Markov Chain Generation**: Creates coherent text using statistical patterns
-- **🎭 Context Awareness**: Content adapts to user profile, history, and state
-- **🧠 Rule Engine**: Conditional logic for intelligent content modification
-- **📚 Template System**: Structured content generation with reusable templates
-- **🌐 Multi-Platform**: Works in Node.js, browsers, Unity, Godot, and more
-
-## 🚀 Your First Content Generator
-
-### Basic Setup
-
+### RPG Character System
 ```javascript
-// Import Context Weaver
-import { ContextWeaver } from 'content-weaver';
+const generator = new RPGEventGenerator({ theme: 'fantasy' });
 
-// Create a generator instance
-const generator = new ContextWeaver();
+// Player character data
+const playerCharacter = {
+  name: "Elara",
+  level: 12,
+  class: "Ranger",
+  gold: 1250,
+  reputation: 45,
+  skills: {
+    archery: 85,
+    stealth: 70,
+    survival: 60
+  }
+};
 
-// Generate your first content
-const content = generator.generateContent();
+// Generate a personalized event
+const event = generator.generateEvent(playerCharacter);
 
-console.log(content.title);        // "Strategic Opportunity"
-console.log(content.description);  // Generated narrative
-console.log(content.choices);      // Interactive options
-```
+console.log(`📜 ${event.title}`);
+console.log(`📖 ${event.description}`);
+console.log(`🎯 Difficulty: ${event.difficulty}`);
 
-### Understanding the Output
+// Handle player choice
+function handleChoice(choiceIndex) {
+  const choice = event.choices[choiceIndex];
+  console.log(`You chose: ${choice.text}`);
 
-Context Weaver generates structured content objects:
+  // Apply effects to player character
+  if (choice.effect) {
+    Object.assign(playerCharacter, choice.effect);
+  }
 
-```javascript
-{
-  id: "content_1704567890123_xyz789",    // Unique identifier
-  title: "Strategic Business Opportunity", // Human-readable title
-  description: "A detailed narrative describing the scenario...",
-  choices: [                           // Interactive options
-    {
-      text: "Accept the proposal",
-      effect: { engagement: 20, influence: 15 },
-      consequence: "cooperative_approach"
-    },
-    {
-      text: "Request more information",
-      effect: { knowledge: 10, time: -5 },
-      consequence: "cautious_approach"
-    }
-  ],
-  type: "BUSINESS_OPPORTUNITY",        // Content category
-  difficulty: "medium",                // Complexity level
-  theme: "professional",               // Content theme
-  context: { /* Full context used */ }
+  console.log(`New gold: ${playerCharacter.gold}`);
+  console.log(`New reputation: ${playerCharacter.reputation}`);
 }
 ```
 
-## 🎭 Context-Aware Generation
-
-### User Profiles
-
-Make content adapt to different user types:
-
+### Turn-Based Strategy Game
 ```javascript
-// Executive user
-const executiveContext = {
-  experience: 35,
-  engagement: 2500,
-  influence: 40,
-  reputation: 25,
-  profile: 'executive',
-  skills: { leadership: 75, negotiation: 60 },
-  domain: 'business'
+const strategyGenerator = new RPGEventGenerator({
+  theme: 'historical',
+  culture: 'medieval'
+});
+
+// Game state
+const gameState = {
+  turn: 15,
+  kingdom: "Aldoria",
+  ruler: "Queen Isabella",
+  treasury: 5000,
+  military: 1200,
+  diplomacy: 75
 };
 
-const executiveContent = generator.generateContent(executiveContext);
-// Generates boardroom-level business scenarios
-
-// Student user
-const studentContext = {
-  experience: 2,
-  engagement: 150,
-  influence: 5,
-  reputation: 10,
-  profile: 'student',
-  skills: { learning: 60, creativity: 45 },
-  domain: 'education'
-};
-
-const studentContent = generator.generateContent(studentContext);
-// Generates educational, beginner-friendly content
-```
-
-### Environmental Context
-
-Content adapts to settings and conditions:
-
-```javascript
-const generator = new ContextWeaver({ enableModifiers: true });
-
-// Set environmental factors
-generator.setEnvironmentalContext({
-  weather: 'storm',
-  season: 'winter',
-  timeOfDay: 'night',
-  location: 'urban'
+// Generate kingdom event
+const kingdomEvent = strategyGenerator.generateEvent({
+  ...gameState,
+  context: 'kingdom_management'
 });
 
-// Content will incorporate stormy winter night atmosphere
-const atmosphericContent = generator.generateContent({
-  profile: 'detective',
-  domain: 'mystery'
-});
-```
+console.log(`👑 Kingdom Event: ${kingdomEvent.title}`);
+console.log(`📜 ${kingdomEvent.description}`);
 
-## 📝 Custom Training Data
-
-### Basic Custom Content
-
-Enhance generation with your own text:
-
-```javascript
-const customGenerator = new ContextWeaver({
-  trainingData: [
-    'Innovation drives business success in competitive markets',
-    'Strategic partnerships create mutual growth opportunities',
-    'Data-driven decisions lead to better business outcomes',
-    'Customer feedback shapes product development strategies',
-    'Market research reveals emerging trends and opportunities'
-  ]
-});
-
-const businessContent = customGenerator.generateContent();
-// Content will incorporate your business terminology and concepts
-```
-
-### Thematic Training
-
-Create domain-specific content:
-
-```javascript
-// Sci-fi training data
-const sciFiGenerator = new ContextWeaver({
-  theme: 'sci-fi',
-  trainingData: [
-    'Neural interfaces connect minds to the galactic network',
-    'Quantum drives propel starships through hyperspace',
-    'AI companions provide wisdom and strategic guidance',
-    'Alien artifacts hold ancient technological secrets',
-    'Cybernetic enhancements grant superhuman abilities'
-  ]
-});
-
-// Fantasy training data
-const fantasyGenerator = new ContextWeaver({
-  theme: 'fantasy',
-  trainingData: [
-    'Ancient runes glow with mystical energy',
-    'Elven archers strike from impossible distances',
-    'Dragon fire illuminates the midnight sky',
-    'Enchanted forests whisper forgotten secrets',
-    'Dwarven forges craft legendary weapons of power'
-  ]
-});
-```
-
-## 🎲 Multiple Content Types
-
-### Single Content Items
-
-```javascript
-// Generate one piece of content
-const singleContent = generator.generateContent(userContext);
-console.log(singleContent.title);
-```
-
-### Multiple Content Items
-
-```javascript
-// Generate a batch of content
-const contentBatch = generator.generateMultiple(userContext, 5);
-
-// Process each item
-contentBatch.forEach((content, index) => {
-  console.log(`${index + 1}. ${content.title}`);
-});
-```
-
-### Time-Aware Content
-
-```javascript
-// Content that changes with time
-const timeAwareContent = generator.generateTimeAwareContent({
-  ...userContext,
-  season: 'winter',
-  timeOfDay: 'night'
-});
-```
-
-## 🧠 Rule Engine Basics
-
-### Simple Conditional Rules
-
-```javascript
-const smartGenerator = new ContextWeaver({ enableRuleEngine: true });
-
-// Add a rule for high-engagement users
-smartGenerator.addCustomRule('high_engagement_bonus', {
-  conditions: [
-    { type: 'stat_greater_than', params: { stat: 'engagement', value: 1000 } }
-  ],
-  effects: {
-    addTags: ['vip_user'],
-    modifyChoices: {
-      multiply: { influence: 1.5 },  // 50% more influence rewards
-      add: { reputation: 10 }        // Bonus reputation
-    }
+// Choices affect multiple game systems
+kingdomEvent.choices.forEach((choice, index) => {
+  console.log(`${index + 1}. ${choice.text}`);
+  if (choice.effect) {
+    console.log(`   Effects: ${JSON.stringify(choice.effect)}`);
   }
 });
+```
 
-// VIP users get enhanced content
-const vipContent = smartGenerator.generateContent({
-  engagement: 1500,  // Triggers the rule
-  profile: 'premium'
+## 💼 Business Applications
+
+### Customer Service Scenarios
+```javascript
+const businessGenerator = new RPGEventGenerator({
+  trainingData: [
+    'Customer reports billing discrepancy of $47.32',
+    'Technical support ticket resolved in under 2 hours',
+    'Product feedback received and processed successfully',
+    'Customer satisfaction survey completed with 5-star rating',
+    'Loyalty program member upgraded to premium status'
+  ]
+});
+
+// Customer service training scenario
+const scenario = businessGenerator.generateEvent({
+  department: 'customer_service',
+  priority: 'high',
+  customer_value: 'premium',
+  issue_type: 'billing'
+});
+
+console.log(`🎧 Customer Service Scenario:`);
+console.log(`Title: ${scenario.title}`);
+console.log(`Issue: ${scenario.description}`);
+console.log(`Priority: ${scenario.difficulty}`);
+```
+
+### Market Simulation
+```javascript
+const marketGenerator = new RPGEventGenerator({
+  theme: 'business',
+  trainingData: [
+    'Stock market experiences sudden volatility',
+    'Competitor launches disruptive new product',
+    'Economic indicators show unexpected growth',
+    'Supply chain disruption affects multiple sectors',
+    'Regulatory changes impact industry standards'
+  ]
+});
+
+// Market event for business simulation
+const marketEvent = marketGenerator.generateEvent({
+  company_size: 'enterprise',
+  industry: 'technology',
+  market_position: 'market_leader',
+  risk_tolerance: 'moderate'
 });
 ```
 
-## 📊 Quality and Statistics
+## 📚 Educational Applications
 
-### Content Quality Metrics
-
+### Interactive Learning Scenarios
 ```javascript
-const content = generator.generateContent();
+const educationGenerator = new RPGEventGenerator({
+  theme: 'historical',
+  culture: 'educational'
+});
 
-// Check quality metrics
-console.log('Quality Score:', content.qualityScore);
-console.log('Complexity:', content.complexity);
-console.log('Engagement Potential:', content.engagementRating);
+// History lesson scenario
+const historyLesson = educationGenerator.generateEvent({
+  subject: 'history',
+  period: 'medieval',
+  difficulty: 'intermediate',
+  learning_objectives: ['critical_thinking', 'decision_making']
+});
+
+console.log(`📖 Educational Scenario:`);
+console.log(`Subject: ${historyLesson.title}`);
+console.log(`Context: ${historyLesson.description}`);
+console.log(`Learning Goals: ${historyLesson.context?.objectives?.join(', ')}`);
 ```
 
-### Generation Statistics
-
+### Language Learning
 ```javascript
-// Get generator stats
-const stats = generator.getStats();
-console.log('Total Generations:', stats.totalGenerations);
-console.log('Average Quality:', stats.averageQuality);
-console.log('Active Rules:', stats.activeRules);
+const languageGenerator = new RPGEventGenerator({
+  language: 'es',  // Spanish
+  trainingData: [
+    'El cliente pregunta por el precio del producto',
+    'La reunión de equipo comienza a las 3 PM',
+    'Necesitamos más información sobre el proyecto',
+    'El informe está listo para su revisión',
+    '¿Puede enviarme la documentación por email?'
+  ]
+});
+
+// Business Spanish scenario
+const spanishScenario = languageGenerator.generateEvent({
+  context: 'business_meeting',
+  proficiency_level: 'intermediate',
+  business_domain: 'project_management'
+});
 ```
 
-## 🔄 Error Handling
+## 🔬 Research Applications
 
-### Basic Error Handling
+### User Behavior Simulation
+```javascript
+const researchGenerator = new RPGEventGenerator({
+  enableRelationships: true,
+  enableModifiers: true
+});
 
+// Simulate user decision-making
+const userScenario = researchGenerator.generateEvent({
+  user_type: 'research_subject',
+  conditions: ['experimental', 'controlled'],
+  variables: ['time_pressure', 'cognitive_load'],
+  demographics: {
+    age_group: '25-34',
+    tech_savvity: 'high'
+  }
+});
+```
+
+## 🎯 Event Types and Categories
+
+### Common Event Types
+- **ENCOUNTER**: Random meetings and discoveries
+- **QUEST**: Story-driven objectives
+- **COMBAT**: Conflict and confrontation
+- **SOCIAL**: Relationship and diplomacy events
+- **ECONOMIC**: Trade, commerce, and financial events
+- **MYSTICAL**: Magic, supernatural, and mysterious events
+- **PERSONAL**: Character development and introspection
+
+### Difficulty Levels
+- **easy**: Straightforward choices, minimal risk
+- **normal**: Balanced challenge and reward
+- **hard**: Significant consequences, strategic decisions
+- **legendary**: High-stakes, transformative events
+
+## 🔄 Event Chains
+
+### Basic Chain Usage
+```javascript
+const generator = new RPGEventGenerator();
+
+// Start a story chain
+const firstEvent = generator.startChain('MYSTERY_INVESTIGATION');
+
+console.log(`Chain started: ${firstEvent.title}`);
+console.log(`Chain ID: ${firstEvent.chainId}`);
+
+// Continue the chain based on player choice
+const nextEvent = generator.advanceChain(firstEvent.chainId, 'investigate');
+
+console.log(`Next event: ${nextEvent.title}`);
+
+// Check active chains
+const activeChains = generator.getActiveChains();
+console.log(`Active storylines: ${activeChains.length}`);
+```
+
+## 💾 Save/Load Functionality
+
+### Game State Persistence
+```javascript
+const generator = new RPGEventGenerator();
+
+// Save complete game state
+function saveGame(playerData, gameWorld) {
+  const gameState = {
+    player: playerData,
+    world: gameWorld,
+    events: generator.getGameState(),
+    timestamp: Date.now()
+  };
+
+  localStorage.setItem('rpgSave', JSON.stringify(gameState));
+  console.log('💾 Game saved successfully');
+}
+
+// Load saved game
+function loadGame() {
+  const savedData = localStorage.getItem('rpgSave');
+  if (!savedData) return null;
+
+  const gameState = JSON.parse(savedData);
+
+  // Restore generator state
+  generator.loadGameState(gameState.events);
+
+  console.log('📂 Game loaded successfully');
+  return {
+    player: gameState.player,
+    world: gameState.world
+  };
+}
+```
+
+## 🎨 Theme and Culture Variants
+
+### Available Themes
+```javascript
+// Fantasy themes
+const fantasyGen = new RPGEventGenerator({ theme: 'fantasy' });
+const norseGen = new RPGEventGenerator({
+  theme: 'fantasy',
+  culture: 'norse'
+});
+
+// Sci-fi themes
+const scifiGen = new RPGEventGenerator({ theme: 'sci-fi' });
+const cyberpunkGen = new RPGEventGenerator({
+  theme: 'sci-fi',
+  culture: 'cyberpunk'
+});
+
+// Historical themes
+const medievalGen = new RPGEventGenerator({
+  theme: 'historical',
+  culture: 'medieval'
+});
+```
+
+## 🔧 Best Practices
+
+### Player Context
+```javascript
+// Rich context = better events
+const detailedPlayer = {
+  // Basic info
+  name: "Alex",
+  age: 28,
+  career: "detective",
+
+  // Stats and skills
+  intelligence: 85,
+  charisma: 70,
+  strength: 45,
+
+  // Current situation
+  location: "downtown_precinct",
+  time_of_day: "night",
+  weather: "rainy",
+
+  // Relationships
+  relationships: [
+    { name: "Captain Harris", type: "superior", strength: 60 },
+    { name: "Sarah", type: "partner", strength: 80 }
+  ],
+
+  // Inventory/resources
+  gold: 250,
+  reputation: 65,
+  equipment: ["badge", "revolver", "notebook"]
+};
+
+const contextualEvent = generator.generateEvent(detailedPlayer);
+// Results in much more relevant and engaging events
+```
+
+### Error Handling
 ```javascript
 try {
-  const content = generator.generateContent(userContext);
+  const event = generator.generateEvent(playerContext);
 
-  if (!content || !content.title) {
-    throw new Error('Content generation failed');
+  if (!event || !event.title) {
+    console.warn('Generated event appears incomplete');
+    // Fallback to basic event
+    const fallbackEvent = generator.generateEvent({});
+    return fallbackEvent;
   }
 
-  // Process content
-  displayContent(content);
-
+  return event;
 } catch (error) {
-  console.error('Content generation error:', error.message);
-
-  // Fallback content
-  const fallbackContent = {
-    title: 'Default Scenario',
-    description: 'A basic interactive scenario.',
-    choices: [
-      { text: 'Continue', effect: {}, consequence: 'continue' }
-    ]
+  console.error('Event generation failed:', error);
+  // Return a safe default event
+  return {
+    title: "Unexpected Occurrence",
+    description: "Something unexpected happened.",
+    choices: [{ text: "Continue", effect: {} }]
   };
-
-  displayContent(fallbackContent);
 }
 ```
 
-### Validation
-
+### Performance Optimization
 ```javascript
-// Validate user context before generation
-function validateContext(context) {
-  const required = ['experience', 'engagement', 'profile'];
+// Pre-warm generators for better performance
+const generators = {
+  fantasy: new RPGEventGenerator({ theme: 'fantasy' }),
+  scifi: new RPGEventGenerator({ theme: 'sci-fi' }),
+  business: new RPGEventGenerator({
+    trainingData: businessTerms,
+    theme: 'business'
+  })
+};
 
-  for (const field of required) {
-    if (!(field in context)) {
-      throw new Error(`Missing required field: ${field}`);
-    }
+// Cache frequently used events
+const eventCache = new Map();
+
+function getCachedEvent(key, context) {
+  if (eventCache.has(key)) {
+    return eventCache.get(key);
   }
 
-  if (context.experience < 0 || context.experience > 100) {
-    throw new Error('Experience must be between 0-100');
-  }
-
-  return true;
+  const event = generators.fantasy.generateEvent(context);
+  eventCache.set(key, event);
+  return event;
 }
-
-// Safe generation
-const userContext = { experience: 25, engagement: 500, profile: 'standard' };
-validateContext(userContext);
-const content = generator.generateContent(userContext);
 ```
-
-## 🎮 Interactive Examples
-
-### Simple Choice Handler
-
-```javascript
-function handleChoice(content, choiceIndex) {
-  const choice = content.choices[choiceIndex];
-
-  if (!choice) {
-    console.error('Invalid choice index');
-    return;
-  }
-
-  // Apply choice effects
-  applyEffects(choice.effect);
-
-  // Generate follow-up content based on consequence
-  const nextContext = {
-    ...userContext,
-    previousChoice: choice.consequence,
-    consequenceHistory: [...(userContext.consequenceHistory || []), choice.consequence]
-  };
-
-  const followUpContent = generator.generateContent(nextContext);
-  displayContent(followUpContent);
-}
-
-// Usage
-const content = generator.generateContent(userContext);
-displayContent(content);
-
-// When user clicks choice 0
-handleChoice(content, 0);
-```
-
-### Content Chain Creation
-
-```javascript
-// Create a simple story chain
-function createStoryChain(startingContext) {
-  const story = [];
-  let currentContext = startingContext;
-  let continueStory = true;
-
-  while (continueStory && story.length < 5) {
-    const content = generator.generateContent(currentContext);
-    story.push(content);
-
-    // Simple logic to continue or stop
-    const hasEndingChoice = content.choices.some(choice =>
-      choice.consequence.includes('ending') ||
-      choice.consequence.includes('conclusion')
-    );
-
-    if (hasEndingChoice || Math.random() < 0.3) {
-      continueStory = false;
-    } else {
-      // Continue with modified context
-      currentContext = {
-        ...currentContext,
-        storyProgress: story.length,
-        previousContent: content.id
-      };
-    }
-  }
-
-  return story;
-}
-
-// Generate a 3-5 part story
-const storyChain = createStoryChain({
-  experience: 20,
-  engagement: 300,
-  profile: 'adventurer',
-  theme: 'fantasy'
-});
-
-storyChain.forEach((content, index) => {
-  console.log(`Part ${index + 1}: ${content.title}`);
-});
-```
-
-## 🧪 Testing Your Setup
-
-### Basic Functionality Test
-
-```javascript
-// Test script
-const { ContextWeaver } = require('content-weaver');
-
-function testBasicFunctionality() {
-  console.log('🧪 Testing Context Weaver...');
-
-  try {
-    // Test 1: Basic instantiation
-    const generator = new ContextWeaver();
-    console.log('✅ Generator created successfully');
-
-    // Test 2: Basic content generation
-    const content = generator.generateContent();
-    if (content && content.title) {
-      console.log('✅ Content generated:', content.title);
-    } else {
-      throw new Error('Content generation failed');
-    }
-
-    // Test 3: Context-aware generation
-    const contextualContent = generator.generateContent({
-      experience: 10,
-      engagement: 100,
-      profile: 'beginner'
-    });
-    console.log('✅ Contextual content generated');
-
-    console.log('🎉 All tests passed! Context Weaver is working correctly.');
-
-  } catch (error) {
-    console.error('❌ Test failed:', error.message);
-    process.exit(1);
-  }
-}
-
-testBasicFunctionality();
-```
-
-## 📚 Next Steps
-
-Now that you understand the basics:
-
-1. **[Installation Guide](Installation.md)** - Advanced setup options
-2. **[Context Awareness](Context-Awareness.md)** - Deep dive into adaptive content
-3. **[Rule Engine](Rule-Engine.md)** - Advanced conditional logic
-4. **[Template System](Template-System.md)** - Custom content structures
-5. **[API Reference](API-Methods.md)** - Complete method documentation
-
-## 🆘 Need Help?
-
-- **[FAQ](FAQ.md)** - Common questions and answers
-- **[Troubleshooting](Troubleshooting.md)** - Solutions to common issues
-- **[GitHub Issues](https://github.com/ContextWeaver/context-weaver/issues)** - Report bugs or request features
-
----
-
-**Ready to create dynamic, context-aware content?** Context Weaver makes it easy to generate personalized experiences that adapt to your users' needs and preferences. 🚀
