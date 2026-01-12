@@ -1,105 +1,170 @@
-# Context Weaver Wiki
+# Getting Started with RPG Event Generator
 
-Welcome to the Context Weaver documentation wiki! This comprehensive guide covers everything you need to know about using Context Weaver for procedural content generation.
+Welcome to RPG Event Generator! This guide will help you get up and running with procedural event generation for your games, applications, and projects.
 
-## 🚀 Quick Start
+## 🚀 Quick Installation
 
-- **[Installation Guide](Installation.md)** - Get up and running in minutes
-- **[Basic Usage](Basic-Usage.md)** - Your first Context Weaver implementation
-- **[Live Demo](https://contextweaver.github.io/context-weaver/)** - Try it out interactively
+### NPM Installation
+```bash
+npm install rpg-event-generator
+```
 
-## 📚 Core Concepts
+### CDN (Browser)
+```html
+<script src="https://cdn.jsdelivr.net/npm/rpg-event-generator@latest/dist/browser/rpg-event-generator.min.js"></script>
+```
 
-### Content Generation
-- **[Understanding Markov Chains](Markov-Chains.md)** - How Context Weaver generates content
-- **[Themes and Cultures](Themes-and-Cultures.md)** - Customizing content style
-- **[Context-Aware Generation](Context-Awareness.md)** - Making content responsive to user state
+### Requirements
+- **Node.js**: v14.0.0 or higher
+- **Browser**: Modern browsers with ES6 support
 
-### Advanced Features
-- **[Rule Engine](Rule-Engine.md)** - Conditional content modification
-- **[Template System](Template-System.md)** - Custom content structures
-- **[Event Chains](Event-Chains.md)** - Multi-part story sequences
-- **[Time Systems](Time-Systems.md)** - Seasonal and temporal content
+## 🎯 Your First Event
 
-## 🔧 Technical Documentation
+### Basic Usage
+```javascript
+import { RPGEventGenerator, generateRPGEvent } from 'rpg-event-generator';
 
-### API Reference
-- **[Constructor Options](API-Constructor.md)** - All configuration options
-- **[Core Methods](API-Methods.md)** - Complete method reference
-- **[Event Objects](API-Events.md)** - Understanding generated content structure
+// Method 1: Quick generation
+const event = generateRPGEvent({
+  age: 25,
+  gold: 500,
+  career: 'merchant'
+});
 
-### Integration Guides
-- **[Unity Integration](Unity-Integration.md)** - Game engine integration
-- **[Godot Integration](Godot-Integration.md)** - GDScript implementation
-- **[Web Integration](Web-Integration.md)** - Browser-based usage
-- **[Node.js Integration](Node-Integration.md)** - Server-side implementation
+console.log(event.title);        // "Golden Opportunity"
+console.log(event.description);  // Generated narrative
+console.log(event.choices);      // Available choices
 
-## 🎯 Use Cases & Examples
+// Method 2: Advanced generator
+const generator = new RPGEventGenerator();
+const customEvent = generator.generateEvent({
+  level: 15,
+  class: 'wizard',
+  location: 'magic_tower'
+});
+```
 
-### Gaming Applications
-- **[RPG Content](RPG-Examples.md)** - Fantasy adventure generation
-- **[Strategy Games](Strategy-Examples.md)** - Dynamic scenario creation
-- **[Educational Games](Educational-Games.md)** - Adaptive learning content
+### Browser Usage
+```html
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="event-display"></div>
 
-### Business & Training
-- **[Corporate Training](Corporate-Training.md)** - Scenario-based learning
-- **[Sales Simulations](Sales-Simulations.md)** - Customer interaction training
-- **[Leadership Development](Leadership-Development.md)** - Decision-making exercises
+  <script src="https://cdn.jsdelivr.net/npm/rpg-event-generator@latest/dist/browser/rpg-event-generator.min.js"></script>
+  <script>
+    const generator = new RPGEventGenerator();
+    const event = generator.generateEvent();
 
-### Research & Prototyping
-- **[UX Testing](UX-Testing.md)** - User experience scenario generation
-- **[Content Personalization](Content-Personalization.md)** - Dynamic article generation
-- **[Simulation Systems](Simulation-Systems.md)** - Complex scenario modeling
+    document.getElementById('event-display').innerHTML = `
+      <h2>${event.title}</h2>
+      <p>${event.description}</p>
+      <ul>
+        ${event.choices.map(choice => `<li>${choice.text}</li>`).join('')}
+      </ul>
+    `;
+  </script>
+</body>
+</html>
+```
 
-## 🛠️ Development & Contribution
+## 📖 Understanding Events
 
-### For Developers
-- **[Contributing Guide](Contributing.md)** - How to contribute
-- **[Development Setup](Development-Setup.md)** - Local development environment
-- **[Testing Guide](Testing.md)** - Running and writing tests
-- **[Code Style](Code-Style.md)** - Coding standards and conventions
+Events in RPG Event Generator have a consistent structure:
 
-### Architecture
-- **[System Architecture](Architecture.md)** - How Context Weaver works internally
-- **[Performance Optimization](Performance.md)** - Scaling and optimization tips
-- **[Security Considerations](Security.md)** - Security best practices
+```javascript
+{
+  id: "event_1704567890123_xyz789",    // Unique identifier
+  title: "Mysterious Encounter",       // Event headline
+  description: "You encounter...",     // Detailed narrative
+  type: "ENCOUNTER",                   // Event category
+  difficulty: "normal",                // Difficulty level
+  choices: [                           // Available actions
+    {
+      text: "Investigate",
+      effect: { reputation: 10 },
+      consequence: "curious"
+    }
+  ],
+  context: { /* Generation context */ }
+}
+```
 
-## ❓ Help & Troubleshooting
+## 🎮 Basic Configuration
 
-- **[FAQ](FAQ.md)** - Frequently asked questions
-- **[Troubleshooting](Troubleshooting.md)** - Common issues and solutions
-- **[Migration Guide](Migration.md)** - Upgrading from older versions
-- **[Support](Support.md)** - Getting help and reporting issues
+### Simple Setup
+```javascript
+const generator = new RPGEventGenerator();
+```
 
-## 📊 Advanced Topics
+### Themed Generator
+```javascript
+const fantasyGenerator = new RPGEventGenerator({
+  theme: 'fantasy',      // 'fantasy', 'sci-fi', 'historical'
+  culture: 'medieval'    // Cultural variant
+});
+```
 
-- **[Content Quality Metrics](Quality-Metrics.md)** - Measuring content effectiveness
-- **[Custom Training Data](Training-Data.md)** - Creating domain-specific content
-- **[Multi-Language Support](Multi-Language.md)** - Internationalization features
-- **[Plugin System](Plugin-System.md)** - Extending Context Weaver
+### Advanced Configuration
+```javascript
+const generator = new RPGEventGenerator({
+  // Core settings
+  theme: 'fantasy',
+  culture: 'norse',
 
-## 🏷️ Tags & Categories
+  // Feature toggles
+  enableRelationships: true,
+  enableModifiers: true,
+  enableDependencies: true,
 
-**Popular Tags:** `content-generation`, `procedural`, `gaming`, `narrative`, `adaptive`, `markov-chains`
+  // Quality settings
+  minQualityScore: 75,
+  maxComplexity: 8
+});
+```
 
-**Categories:**
-- 🎮 **Gaming** - Game development and procedural content
-- 💼 **Business** - Corporate training and simulations
-- 🎓 **Education** - Learning platforms and adaptive content
-- 🔬 **Research** - Academic and experimental applications
-- 🌐 **Web** - Browser-based implementations
+## 🧪 Testing Your Setup
 
----
+Run the included demo to verify everything works:
 
-## 📖 How to Use This Wiki
+```bash
+# Install dependencies
+npm install
 
-- **Navigation**: Use the sidebar to browse topics
-- **Search**: Use the search bar for specific information
-- **Contributing**: Help improve the documentation by submitting pull requests
-- **Feedback**: Found an issue? [Report it here](https://github.com/ContextWeaver/context-weaver/issues)
+# Run the comprehensive demo
+npm run demo
+```
 
----
+Expected output includes 21 different feature demonstrations covering all capabilities.
 
-**Context Weaver** - Weaving infinite narratives from intelligent context. 🧵✨
+## 🆘 Having Issues?
 
-_Last updated: January 2026_
+### Common Problems
+
+**"Cannot find module 'rpg-event-generator'"**
+- Ensure you've run `npm install rpg-event-generator`
+- Check your import statement syntax
+
+**"ReferenceError: RPGEventGenerator is not defined" (Browser)**
+- Include the CDN script before your code
+- Check the script URL is correct
+
+**Empty or poor quality events**
+- Provide more detailed player context
+- Try different themes or cultures
+- Add custom training data
+
+### Getting Help
+
+- **GitHub Issues**: Report bugs and request features
+- **Documentation**: Check the API reference and examples
+- **Demo Output**: Run `npm run demo` to see working examples
+
+## 🚀 What's Next?
+
+Now that you have the basics, explore:
+
+- [Basic Usage Examples](basic-usage.md) - Common patterns and use cases
+- [Advanced Features](advanced-features.md) - Relationships, dependencies, and modifiers
+- [API Reference](api-reference.md) - Complete method documentation
+- [Customization Guide](customization.md) - Training data and templates
