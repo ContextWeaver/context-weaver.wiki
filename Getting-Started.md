@@ -164,7 +164,7 @@ Expected output includes 21 different feature demonstrations covering all capabi
 
 Now that you have the basics, explore:
 
-- [Basic Usage Examples](basic-usage.md) - Common patterns and use cases
-- [Advanced Features](advanced-features.md) - Relationships, dependencies, and modifiers
-- [API Reference](api-reference.md) - Complete method documentation
-- [Customization Guide](customization.md) - Training data and templates
+- [Basic Usage Examples](Basic-Usage) - Common patterns and use cases
+- [Advanced Features](Advanced-Features) - Relationships, dependencies, and modifiers
+- [API Reference](API-Reference) - Complete method documentation
+- [Customization Guide](Customization) - Training data and templates
