@@ -389,9 +389,9 @@ generator.addCustomTrainingData([
 
 ## 📞 Support
 
-- **Documentation:** [Full API Reference](api-reference.md)
-- **Examples:** [Basic Usage](basic-usage.md), [Advanced Features](advanced-features.md)
-- **Troubleshooting:** [Common Issues](troubleshooting.md)
+- **Documentation:** [Full API Reference](API-Reference)
+- **Examples:** [Basic Usage](Basic-Usage), [Advanced Features](Advanced-Features)
+- **Troubleshooting:** [Common Issues](Troubleshooting)
 - **GitHub:** Issues and feature requests
 
 ---
