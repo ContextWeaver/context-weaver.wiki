@@ -5,17 +5,17 @@ Comprehensive documentation for RPG Event Generator - a powerful procedural cont
 ## 📚 Documentation Index
 
 ### Getting Started
-- **[Installation & Setup](getting-started.md)** - Complete setup guide, requirements, and first steps
-- **[Quick Reference](quick-reference.md)** - Fast-track API reference and common patterns
+- **[Installation & Setup](Getting Started)** - Complete setup guide, requirements, and first steps
+- **[Quick Reference](Quick Reference)** - Fast-track API reference and common patterns
 
 ### Usage Guides
-- **[Basic Usage Examples](basic-usage.md)** - Practical examples for games, business, education, and research
-- **[Advanced Features](advanced-features.md)** - Rules engine, relationships, dependencies, and modifiers
-- **[Customization Guide](customization.md)** - Training data, templates, themes, and performance optimization
+- **[Basic Usage Examples](Basic Usage)** - Practical examples for games, business, education, and research
+- **[Advanced Features](Advanced Features)** - Rules engine, relationships, dependencies, and modifiers
+- **[Customization Guide](Customization)** - Training data, templates, themes, and performance optimization
 
 ### Technical Reference
-- **[API Reference](api-reference.md)** - Complete method documentation and data structures
-- **[Troubleshooting](troubleshooting.md)** - Common issues, debugging, and solutions
+- **[API Reference](API Reference)** - Complete method documentation and data structures
+- **[Troubleshooting](Troubleshooting)** - Common issues, debugging, and solutions
 
 ## 🎯 Quick Start
 
